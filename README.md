@@ -32,7 +32,7 @@ It needs no database, CMS, Node.js, npm or build step: copy the files to an Apac
 - update the two `ErrorDocument` paths
 - update the icon paths in `site.webmanifest`
 
-**Local preview without Apache.** `php -S localhost:8000` serves `index.php`, but clean URLs need Apache. Use `/about.php` and `/practice-area.php?slug=banking-finance` instead.
+**Local preview without Apache.** From the project folder, run `php -S localhost:8000 router.php` and open http://localhost:8000. `router.php` mirrors the `.htaccess` clean-URL rules for PHP's built-in server. It does nothing under Apache.
 
 ## 3. Clean URLs
 
