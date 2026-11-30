@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Animation states
+   Elements are only hidden when JavaScript is running and motion is allowed.
+   animations.js reveals them with GSAP; if GSAP fails to load, main.js adds
+   .no-anim after a short timeout so content is never left hidden.
+   ========================================================================== */
+
+@keyframes scroll-cue {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(350%); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.no-anim) [data-reveal],
+  html.js:not(.no-anim) [data-stagger] > *,
+  html.js:not(.no-anim) .hero [data-hero] {
+    opacity: 0;
+  }
+  html.js:not(.no-anim) [data-split] { visibility: hidden; }
+  html.js:not(.no-anim):not(.anim-ready) .hero__title .line > span { transform: translateY(105%); }
+  html.js:not(.no-anim) [data-image-reveal] { clip-path: inset(0 0 100% 0); }
+}
+
+/* Split-heading line wrappers created by animations.js */
+.split-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split-line > span { display: inline-block; will-change: transform; }
+
+/* Fallback (CSS-only) reveal when GSAP is unavailable */
+html.no-anim [data-reveal],
+html.no-anim [data-stagger] > *,
+html.no-anim .hero [data-hero] {
+  animation: fade-up 0.8s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue__line::after { animation: none; top: 0; height: 100%; opacity: 0.5; }
+  html.no-anim [data-reveal],
+  html.no-anim [data-stagger] > *,
+  html.no-anim .hero [data-hero] { animation: none; }
+}

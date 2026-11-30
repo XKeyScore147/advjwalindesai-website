@@ -1,0 +1,133 @@
+# ==========================================================================
+# Adv. Jwalin J. Desai — Apache configuration
+# Requires: mod_rewrite. Optional: mod_headers, mod_expires, mod_deflate,
+# mod_brotli, mod_mime. Each optional block is wrapped in <IfModule>.
+# ==========================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # If installed in a sub-directory, set RewriteBase to that directory:
+    # RewriteBase /subdirectory/
+
+    # --- Canonical host: HTTPS and no "www" (production domain only) ------
+    RewriteCond %{HTTP_HOST} ^www\.advjwalindesai\.com$ [NC]
+    RewriteRule ^ https://advjwalindesai.com%{REQUEST_URI} [R=301,L]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTP_HOST} ^advjwalindesai\.com$ [NC]
+    RewriteRule ^ https://advjwalindesai.com%{REQUEST_URI} [R=301,L]
+
+    # --- Block internal directories and sensitive files ------------------
+    RewriteRule ^(includes|data)(/|$) - [F,L]
+    RewriteRule ^(README\.md|composer\.(json|lock)|package(-lock)?\.json)$ - [F,L,NC]
+    RewriteCond %{REQUEST_URI} !/\.well-known/
+    RewriteRule (^|/)\. - [F,L]
+
+    # Only redirect original client requests (not internal error-document
+    # sub-requests), so protected paths are never revealed by a redirect.
+    RewriteCond %{ENV:REDIRECT_STATUS} !^$
+    RewriteRule ^ - [S=5]
+
+    # --- Legacy query-string URLs → clean URLs ---------------------------
+    RewriteCond %{THE_REQUEST} \s/+(.*?/)?practice-area\.php\?slug=([a-z0-9-]+)[\s&] [NC]
+    RewriteRule ^ /%1practice-areas/%2? [R=301,L,NE]
+    RewriteCond %{THE_REQUEST} \s/+(.*?/)?sector\.php\?slug=([a-z0-9-]+)[\s&] [NC]
+    RewriteRule ^ /%1sector-expertise/%2? [R=301,L,NE]
+
+    # --- Remove index.php and .php extensions (external redirect) ---------
+    RewriteCond %{THE_REQUEST} \s/+(.*?/)?index\.php[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # --- Remove trailing slashes (except real directories) ----------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+    # --- Detail pages ----------------------------------------------------
+    RewriteRule ^practice-areas/([a-z0-9-]+)$ practice-area.php?slug=$1 [L,QSA,NC]
+    RewriteRule ^sector-expertise/([a-z0-9-]+)$ sector.php?slug=$1 [L,QSA,NC]
+
+    # --- Clean URLs for top-level pages -----------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([a-z0-9-]+)$ $1.php [L,NC]
+
+    # --- Everything else that does not exist → custom 404 ----------------
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ 404.php [L]
+</IfModule>
+
+# Fallback when mod_rewrite is unavailable (adjust path if in a sub-directory)
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
+
+# --- Deny direct access to configuration files ---------------------------
+<FilesMatch "^(\.htaccess|\.htpasswd|\.env|README\.md|.*\.(ini|log|sh|sql|bak|dist))$">
+    Require all denied
+</FilesMatch>
+
+# --- MIME types ----------------------------------------------------------
+<IfModule mod_mime.c>
+    AddType image/webp .webp
+    AddType image/avif .avif
+    AddType image/svg+xml .svg
+    AddType font/woff2 .woff2
+    AddType application/manifest+json .webmanifest
+    AddType image/x-icon .ico
+</IfModule>
+
+# --- Compression ---------------------------------------------------------
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml text/javascript application/javascript application/json application/xml application/manifest+json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/json application/xml application/manifest+json image/svg+xml
+</IfModule>
+
+# --- Browser caching -----------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 hour"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/manifest+json "access plus 1 week"
+    ExpiresByType application/xml "access plus 1 day"
+    ExpiresByType text/xml "access plus 1 day"
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Static assets are versioned (?v=…) so they can be cached long-term.
+    <FilesMatch "\.(css|js|webp|avif|jpe?g|png|svg|ico|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(woff2)$">
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+
+    # --- Security headers -------------------------------------------------
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    # The script hash below allows the one-line inline script in includes/header.php.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-xMEne5xSNlgeOligOATNEvyFpyN5H3HG/E/qDyG8S5Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    # Enable HSTS only once HTTPS is confirmed working on the production domain:
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+    Header unset X-Powered-By
+</IfModule>
