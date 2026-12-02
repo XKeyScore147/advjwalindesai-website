@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Design tokens — Adv. Jwalin J. Desai
+   Edit these custom properties to adjust colour, type and spacing site-wide.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+
+/* Metric-matched fallbacks reduce layout shift while web fonts load. */
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 88%;
+  ascent-override: 102%;
+  descent-override: 32%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+}
+
+:root {
+  /* Colour — brand palette */
+  --c-navy: #101d2d;
+  --c-navy-2: #192b40;
+  --c-navy-3: #22374f;
+  --c-gold: #b69a68;
+  --c-gold-light: #cdb68d;
+  --c-gold-dark: #7d6740; /* AA-compliant gold for text on light backgrounds */
+  --c-ivory: #f5f3ee;
+  --c-ivory-2: #ece8df;
+  --c-white: #ffffff;
+  --c-charcoal: #222222;
+  --c-grey: #747474;
+  --c-grey-dark: #5e5e5e; /* body copy secondary on ivory (AA) */
+
+  /* Colour — semantic */
+  --bg: var(--c-ivory);
+  --bg-alt: var(--c-white);
+  --bg-dark: var(--c-navy);
+  --text: var(--c-charcoal);
+  --text-muted: var(--c-grey-dark);
+  --text-on-dark: rgba(245, 243, 238, 0.92);
+  --text-on-dark-muted: rgba(245, 243, 238, 0.66);
+  --accent: var(--c-gold);
+  --accent-text: var(--c-gold-dark);
+  --line: rgba(16, 29, 45, 0.14);
+  --line-strong: rgba(16, 29, 45, 0.28);
+  --line-on-dark: rgba(245, 243, 238, 0.16);
+  --focus: var(--c-gold);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Cormorant Fallback", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-h4: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --fs-h3: clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
+  --fs-h2: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
+  --fs-h1: clamp(2.75rem, 1.9rem + 3.8vw, 5.25rem);
+  --fs-display: clamp(3.25rem, 1.8rem + 6.6vw, 8.5rem);
+
+  --lh-tight: 1.04;
+  --lh-heading: 1.12;
+  --lh-body: 1.7;
+
+  --tracking-label: 0.22em;
+  --tracking-nav: 0.04em;
+
+  /* Spacing scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --space-2xl: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --space-3xl: clamp(5rem, 3.5rem + 6vw, 9rem);
+  --section-y: var(--space-3xl);
+
+  /* Layout */
+  --container: 1240px;
+  --container-wide: 1440px;
+  --container-narrow: 780px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --header-h: 84px;
+  --header-h-compact: 68px;
+
+  /* Shape & effects (deliberately restrained) */
+  --radius: 0;
+  --radius-sm: 2px;
+  --shadow-soft: 0 24px 60px -30px rgba(16, 29, 45, 0.35);
+  --rule: 1px solid var(--line);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+  --dur-slow: 700ms;
+
+  --z-header: 100;
+  --z-dropdown: 110;
+  --z-menu: 120;
+  --z-top: 90;
+  --z-modal: 200;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --header-h: 72px;
+    --header-h-compact: 64px;
+  }
+}

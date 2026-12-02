@@ -22,7 +22,7 @@ AddDefaultCharset UTF-8
     RewriteRule ^ https://advjwalindesai.com%{REQUEST_URI} [R=301,L]
 
     # --- Block internal directories and sensitive files ------------------
-    RewriteRule ^(includes|data)(/|$) - [F,L]
+    RewriteRule ^(includes|data|vercel-preview)(/|$) - [F,L]
     RewriteRule ^(README\.md|composer\.(json|lock)|package(-lock)?\.json)$ - [F,L,NC]
     RewriteCond %{REQUEST_URI} !/\.well-known/
     RewriteRule (^|/)\. - [F,L]
@@ -68,7 +68,7 @@ ErrorDocument 404 /404.php
 ErrorDocument 403 /404.php
 
 # --- Deny direct access to configuration files ---------------------------
-<FilesMatch "^(\.htaccess|\.htpasswd|\.env|README\.md|.*\.(ini|log|sh|sql|bak|dist))$">
+<FilesMatch "^(\.htaccess|\.htpasswd|\.env|README\.md|vercel\.json|router\.php|.*\.(ini|log|sh|sql|bak|dist))$">
     Require all denied
 </FilesMatch>
 

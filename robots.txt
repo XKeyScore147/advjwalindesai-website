@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /includes/
 Disallow: /data/
+Disallow: /vercel-preview/
 
 Sitemap: https://advjwalindesai.com/sitemap.xml
