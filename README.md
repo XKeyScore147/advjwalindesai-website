@@ -34,7 +34,7 @@ It needs no database, CMS, Node.js, npm or build step: copy the files to an Apac
 
 **Local preview without Apache.** From the project folder, run `php -S localhost:8000 router.php` and open http://localhost:8000. `router.php` mirrors the `.htaccess` clean-URL rules for PHP's built-in server. It does nothing under Apache.
 
-**Temporary preview on Vercel or Netlify.** These hosts do not run PHP. Generate a static snapshot with `php includes/export-static.php dist`, then deploy the `dist` folder. For Vercel, `main` already includes a pre-built snapshot in `vercel-preview/`, and `vercel.json` tells Vercel to serve that folder. Apache blocks the folder, so it never appears on the production site. After you change any content, regenerate the snapshot and commit it:
+**Temporary preview on Vercel or Netlify.** These hosts do not run PHP. Generate a static snapshot with `php includes/export-static.php dist`, then deploy the `dist` folder. For Vercel, `main` already includes a pre-built snapshot in `vercel-preview/`, and `vercel.json` tells Vercel to serve that folder. Apache blocks the folder, so it never appears on the production site. A GitHub Action (`.github/workflows/build-preview.yml`) regenerates the snapshot automatically whenever content changes on `main`, including edits made directly on GitHub. To regenerate it by hand instead:
 
 ```bash
 php includes/build-css.php
